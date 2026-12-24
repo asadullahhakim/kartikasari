@@ -20,6 +20,18 @@
 /* Compact product cards */
 .grid{gap:18px;align-items:start}.product-content{padding:14px;flex:0 0 auto}.category{font-size:10px;line-height:14px;min-height:0}.name{font-size:20px;line-height:1.22;min-height:0;max-height:none;margin:6px 0 10px;-webkit-line-clamp:3}.facts{min-height:0;align-items:flex-start;align-content:flex-start;gap:5px;font-size:10px;line-height:1.4}.facts span{padding:4px 6px}.product-foot{margin-top:0;padding-top:12px;gap:8px}.product-foot .price{font-size:19px;line-height:24px;min-height:0}.product-foot .add{min-height:40px;padding:8px 10px}.product-foot .stepper{min-height:40px}.product-foot .stepper button{height:38px}.detail-link{display:none}
 @media(max-width:700px){.grid{gap:14px 10px}.product-content{padding:11px}.category{font-size:9px;line-height:13px}.name{font-size:18px;line-height:1.22;min-height:0;max-height:none;margin:5px 0 9px}.facts{min-height:0;font-size:9px;gap:4px}.facts span{padding:3px 4px}.product-foot{padding-top:11px;gap:7px}.product-foot .price{font-size:17px;line-height:22px;min-height:0}.product-foot .add{min-height:40px;padding:8px;font-size:12px}}
+
+/* Keep catalogue search accessible while browsing. */
+.catalogue-layout>div{min-width:0}
+.tools{position:sticky;top:0;z-index:4;background:#fff;padding:10px 0;border-bottom:1px solid var(--line);box-shadow:0 5px 10px #65131208}
+.tools .search{background:#fff}
+@media(max-width:700px){
+.tools{display:flex;align-items:center;gap:8px;padding:8px 0}
+.tools .search{min-width:0;padding:9px 10px}
+.tools .search input{min-width:0;font-size:14px}
+.tools .sort-label{margin:0;gap:0;font-size:0;flex:0 0 auto}
+.tools .sort-label select{width:112px;max-width:112px;font-size:11px;padding:10px 24px 10px 8px;background-position:right 8px center}
+}
 </style></head><body>
 <header class="top"><a class="brand" href="#">titip<span>pilihanku</span><small>YOUR BANDUNG PICKS</small></a><button class="cart-open" id="topCart">Your cart <span id="topCount">0</span></button></header>
 <main><section class="hero"><div class="hero-copy"><p class="eyebrow">A TASTE OF BANDUNG</p><h1>Ole-ole<br><em>from Bandung.</em></h1><p class="intro">Shop Kartika Sari favourites with Titip Pilihanku. Choose your items and send your cart via WhatsApp for hotel or destination delivery.</p><a class="primary" href="#catalogue">Explore the collection</a><p class="minimum-note"><strong>Minimum order: 7 items to cover operational costs.</strong><br>Mix &amp; match allowed.</p><div class="hero-note">Kartika Sari collection · By Titip Pilihanku</div></div><div class="hero-art"><img src="https://omni-kartikasari.stamps.id/media/thumb/product_photo/2025/12/8/ut36tu56efyeag8zusf3oy_size_800_webp_Si2Qdte.webp" alt="Kartika Sari Pisang Bolen Keju Special" fetchpriority="high" referrerpolicy="no-referrer"></div></section>

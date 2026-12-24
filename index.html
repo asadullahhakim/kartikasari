@@ -32,6 +32,16 @@
 .tools .sort-label{margin:0;gap:0;font-size:0;flex:0 0 auto}
 .tools .sort-label select{width:112px;max-width:112px;font-size:11px;padding:10px 24px 10px 8px;background-position:right 8px center}
 }
+
+/* Keep categories available alongside the sticky search. */
+.catalogue-layout>aside{position:sticky;top:10px;align-self:start;max-height:calc(100dvh - 20px);overflow-y:auto;padding-bottom:8px}
+@media(max-width:700px){
+.tools{flex-wrap:wrap}
+.tools .search{flex:1 1 0}
+.tools>aside{position:static;flex:0 0 100%;width:100%;min-width:0;max-height:none;overflow:visible;padding:0}
+.tools>aside .filters{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px 0 5px;gap:7px}
+.tools>aside .filters button{flex:0 0 auto}
+}
 </style></head><body>
 <header class="top"><a class="brand" href="#">titip<span>pilihanku</span><small>YOUR BANDUNG PICKS</small></a><button class="cart-open" id="topCart">Your cart <span id="topCount">0</span></button></header>
 <main><section class="hero"><div class="hero-copy"><p class="eyebrow">A TASTE OF BANDUNG</p><h1>Ole-ole<br><em>from Bandung.</em></h1><p class="intro">Shop Kartika Sari favourites with Titip Pilihanku. Choose your items and send your cart via WhatsApp for hotel or destination delivery.</p><a class="primary" href="#catalogue">Explore the collection</a><p class="minimum-note"><strong>Minimum order: 7 items to cover operational costs.</strong><br>Mix &amp; match allowed.</p><div class="hero-note">Kartika Sari collection · By Titip Pilihanku</div></div><div class="hero-art"><img src="https://omni-kartikasari.stamps.id/media/thumb/product_photo/2025/12/8/ut36tu56efyeag8zusf3oy_size_800_webp_Si2Qdte.webp" alt="Kartika Sari Pisang Bolen Keju Special" fetchpriority="high" referrerpolicy="no-referrer"></div></section>
@@ -62,4 +72,8 @@ $('#search').addEventListener('input',render);$('#sort').addEventListener('chang
 
 function validateFields(){const n=$('#customerName'),d=$('#hotelName');const missing=!n.value.trim()||!d.value.trim();$('#formError').textContent=missing?'Please enter the guest name and hotel name / destination.':'';if(missing){(!n.value.trim()?n:d).focus();return false}return true}
 products=PRODUCT_DATA;for(const id of Object.keys(cart)){if(!products.some(p=>p.id===id)||!Number.isInteger(cart[id])||cart[id]<1||cart[id]>99)delete cart[id]}render();renderCart();updateBar();
+
+const catalogueLayout=document.querySelector('.catalogue-layout'),categoryPanel=catalogueLayout.querySelector('aside'),catalogueTools=catalogueLayout.querySelector('.tools'),mobileCategories=window.matchMedia('(max-width:700px)');
+function positionCategories(){if(mobileCategories.matches){catalogueTools.appendChild(categoryPanel)}else{catalogueLayout.insertBefore(categoryPanel,catalogueLayout.firstElementChild)}}
+positionCategories();mobileCategories.addEventListener('change',positionCategories);
 </script></body></html>
